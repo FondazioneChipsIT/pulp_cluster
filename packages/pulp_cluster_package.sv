@@ -207,7 +207,7 @@ package pulp_cluster_package;
   localparam int unsigned SPER_ERROR_ID         = 12; // -> unmapped, directed to error
 
   // The following parameters refer to the cluster AXI crossbar
-  localparam byte_t NumAxiSubordinatePorts = 3;
+  localparam byte_t NumAxiSubordinatePorts = 4;
   localparam byte_t NumAxiManagerPorts = 3;
   localparam byte_t AxiSubordinateIdwidth = 4;
   localparam byte_t AxiManagerIdwidth = AxiSubordinateIdwidth + $clog2(NumAxiSubordinatePorts);

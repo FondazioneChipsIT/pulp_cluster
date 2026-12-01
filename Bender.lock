@@ -179,7 +179,7 @@ packages:
       Git: https://github.com/pulp-platform/icache-intc.git
     dependencies: []
   idma:
-    revision: 458b79357ea31705b90a74f27fd9768ed4df389a
+    revision: 13298bd2c2603abe397fc5336a1bd715901d4b21
     version: null
     source:
       Git: https://github.com/FondazioneChipsIT/iDMA.git

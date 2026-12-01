@@ -19,7 +19,7 @@ dependencies:
   cluster_interconnect:   { git: "https://github.com/pulp-platform/cluster_interconnect.git", rev: v1.3.0      }
   event_unit_flex:        { git: "https://github.com/pulp-platform/event_unit_flex.git",      rev: astral-v1.0 }
   mchan:                  { git: "https://github.com/pulp-platform/mchan.git", version: =1.2.4 }
-  idma:                   { git: "https://github.com/FondazioneChipsIT/iDMA.git", rev: 458b79357ea31705b90a74f27fd9768ed4df389a }
+  idma:                   { git: "https://github.com/FondazioneChipsIT/iDMA.git", rev: 13298bd2c2603abe397fc5336a1bd715901d4b21 }
   obi:                    { git: "https://github.com/pulp-platform/obi.git", version: =0.1.7 }
   hier-icache:            { git: "https://github.com/pulp-platform/hier-icache.git", version: =1.3.0 }
   cluster_icache:         { git: "https://github.com/pulp-platform/cluster_icache.git", version: =0.2.0 }
@@ -55,7 +55,6 @@ sources:
   - rtl/cluster_event_map.sv
   - rtl/cluster_timer_wrap.sv
   - rtl/obi_pulp_adapter.sv
-  - rtl/idma_wrap.sv
   - rtl/hwpe_subsystem.sv
   - rtl/instr_width_converter.sv
   - rtl/per2axi_wrap.sv

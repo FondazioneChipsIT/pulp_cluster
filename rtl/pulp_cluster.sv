@@ -724,6 +724,11 @@ cluster_clock_gating idma_ctrl_ckgate (
 //***************************************************
 //*********************DMAC WRAP*********************
 //***************************************************
+// iDMA route by AXI ID (rg/update_backend, design issue I-002 option 6): each AXI read of
+// stream 1 (L2 -> L1) carries its slot (0 .. NB_OUTSND_BURSTS-1) as ID, and the router
+// places its R beats by ID, so reads with different IDs may return in any order. Each AXI
+// write burst of stream 0 (L1 -> L2) carries its slot too, and completes on the B of its own
+// ID. Needs $clog2(NB_OUTSND_BURSTS) <= AXI_ID_WIDTH (8 slots, 4 bits here).
 idma_inst32_top #(
   .NB_CORES           ( Cfg.NumCores                ),
   .NB_OUTSND_BURSTS   ( Cfg.DmaNumOutstandingBursts ),
@@ -742,7 +747,9 @@ idma_inst32_top #(
   .GLOBAL_QUEUE_DEPTH ( 8                           ),
   .MUX_READ           ( 1'b1                        ),
   .TCDM_MEM2BANKS     ( 1                           ),
-  .IDMA_BURST_LENGTH  ( Cfg.DmaBurstLength          )
+  .IDMA_BURST_LENGTH  ( Cfg.DmaBurstLength          ),
+  .ROUTE_READS_BY_ID  ( 1'b1                        ),
+  .ROUTE_WRITES_BY_ID ( 1'b1                        )
 ) dmac_wrap_i     (
   .clk_i              ( idma_clk_gated                   ),
   .rst_ni             ( rst_ni                           ),

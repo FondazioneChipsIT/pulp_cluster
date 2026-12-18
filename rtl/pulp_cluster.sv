@@ -32,7 +32,7 @@ module pulp_cluster
   parameter  pulp_cluster_package::pulp_cluster_cfg_t Cfg = pulp_cluster_package::PulpClusterDefaultCfg,
   localparam int unsigned TcdmBankSize = Cfg.TcdmSize/Cfg.TcdmNumBank,
   localparam int unsigned TcdmNumRows  = TcdmBankSize/4,
-  localparam int unsigned MaxUniqId = 1,
+  localparam int unsigned MaxUniqId = 8,
   localparam int unsigned AxiIdInWidth = pulp_cluster_package::AxiSubordinateIdwidth,
   localparam int unsigned AxiIdOutWidth = pulp_cluster_package::AxiManagerIdwidth,
   // CDC AXI parameters (external to cluster)
